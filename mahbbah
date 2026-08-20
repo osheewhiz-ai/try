@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papan Pemuka - Karnival Mahabbah 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Palet Warna Premium */
+      --purple: #6127d9;
+      --magenta: #d927a3;
+      --navy: #1e1b4b;
+      --gold: #facc15;
+      --teal: #0d9488;
+      --bg-app: #f8f6fc;
+      
+      /* Enjin Kaca 3D */
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --glass-border-light: rgba(255, 255, 255, 0.9);
+      --glass-border-dark: rgba(255, 255, 255, 0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    
+    body { 
+      background-color: var(--bg-app); 
+      color: var(--navy); 
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 1. MOTIF ISLAMIC (SVG Inline - Sangat Ringan, Opacity 5%) */
+    .bg-pattern {
+      position: fixed; inset: 0; z-index: -2;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231e1b4b' fill-opacity='0.04'%3E%3Cpath d='M40 0l4 36 36 4-36 4-4 36-4-36-36-4 36-4 4-36zm0 15.5L37.5 37.5 15.5 40l22 2.5L40 64.5l2.5-22 22-2.5-22-2.5L40 15.5z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* 2. BRUSH STROKE (CSS Sahaja - Tiada Imej) */
+    .brush {
+      position: fixed; z-index: -1; filter: blur(80px); border-radius: 50%; opacity: 0.5;
+    }
+    .brush-purple { top: -10%; left: -5%; width: 45vw; height: 45vw; background: var(--purple); }
+    .brush-magenta { bottom: -10%; right: -5%; width: 35vw; height: 35vw; background: var(--magenta); }
+
+    .app-wrapper { display: flex; padding: 2rem; gap: 2rem; max-width: 1400px; margin: 0 auto; }
+
+    /* 3. EFEK KACA PREMIUM (Glassmorphism) */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-top: 1px solid var(--glass-border-light);
+      border-left: 1px solid var(--glass-border-light);
+      border-bottom: 1px solid var(--glass-border-dark);
+      border-right: 1px solid var(--glass-border-dark);
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(30, 27, 75, 0.05);
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover { transform: translateY(-4px); box-shadow: 0 15px 50px rgba(97, 39, 217, 0.15); }
+
+    /* SIDEBAR */
+    .sidebar { width: 260px; height: calc(100vh - 4rem); position: sticky; top: 2rem; display: flex; flex-direction: column; }
+    .logo-area { font-size: 1.2rem; font-weight: 700; color: var(--purple); margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; }
+    .nav-menu { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .nav-menu li { padding: 12px 16px; border-radius: 12px; font-weight: 500; cursor: pointer; transition: 0.2s; font-size: 0.95rem; }
+    .nav-menu li:hover, .nav-menu li.active { background: rgba(97, 39, 217, 0.1); color: var(--purple); }
+
+    /* MAIN CONTENT & BENTO GRID */
+    .main-content { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
+    
+    .header-area { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; }
+    .header-area h1 { font-size: 1.4rem; font-weight: 600; color: var(--navy); }
+    .header-area p { font-size: 0.85rem; color: var(--purple); font-weight: 500; }
+    .profile-btn { background: linear-gradient(135deg, var(--purple), var(--magenta)); color: white; border: none; padding: 8px 20px; border-radius: 20px; font-weight: 600; cursor: pointer; }
+
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; }
+
+    /* STAT KAD DENGAN TEKS KECERUNAN */
+    .stat-card { grid-column: span 3; display: flex; flex-direction: column; justify-content: center; }
+    .stat-label { font-size: 0.75rem; text-transform: uppercase; font-weight: 600; letter-spacing: 1px; color: #64748b; }
+    .stat-value {
+      font-size: 2.8rem; font-weight: 700; line-height: 1.1; margin-top: 5px;
+      background: linear-gradient(135deg, var(--purple), var(--magenta));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* KAD MAKLUMAT */
+    .info-card { grid-column: span 6; background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4)); }
+    .info-tag { display: inline-block; background: var(--magenta); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 10px; }
+    
+    /* LIVE FEED */
+    .feed-card { grid-column: span 12; }
+    .feed-list { list-style: none; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; }
+    .feed-item { padding: 12px 15px; background: rgba(255,255,255,0.5); border-radius: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; border: 1px solid rgba(255,255,255,0.6); }
+    .badge-ok { background: rgba(13, 148, 136, 0.15); color: var(--teal); padding: 4px 10px; border-radius: 12px; font-weight: 600; font-size: 0.75rem; }
+
+    /* RESPONSIVE MOBILE */
+    @media (max-width: 900px) {
+      .app-wrapper { flex-direction: column; padding: 1rem; padding-bottom: 90px; }
+      .sidebar { position: fixed; bottom: 0; left: 0; right: 0; width: 100%; height: 75px; flex-direction: row; align-items: center; z-index: 1000; border-radius: 24px 24px 0 0; background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); }
+      .logo-area { display: none; }
+      .nav-menu { flex-direction: row; width: 100%; justify-content: space-around; }
+      .nav-menu li { font-size: 0.8rem; padding: 8px 12px; text-align: center; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .stat-card, .info-card, .feed-card { grid-column: span 1; }
+      .header-area { flex-direction: column; align-items: flex-start; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Dekorasi Latar Bersepadu -->
+  <div class="bg-pattern"></div>
+  <div class="brush brush-purple"></div>
+  <div class="brush brush-magenta"></div>
+
+  <div class="app-wrapper">
+    <!-- Sidebar -->
+    <aside class="glass-card sidebar">
+      <div class="logo-area">
+        <span style="font-size: 1.8rem;">🌙</span> MAHABBAH
+      </div>
+      <ul class="nav-menu">
+        <li class="active">⌂ Papan Pemuka</li>
+        <li>👥 Pendaftaran</li>
+        <li>📊 Statistik</li>
+        <li>📄 Bahan/Borang</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="glass-card header-area">
+        <div>
+          <h1>Assalamualaikum, Cikgu Suriyati 👋</h1>
+          <p>Adab & Nilai Nadi Reformasi Pendidikan</p>
+        </div>
+        <button class="profile-btn">Log Keluar</button>
+      </header>
+
+      <section class="bento-grid">
+        <!-- Statistik Nombor -->
+        <div class="glass-card stat-card">
+          <span class="stat-label">Jumlah Peserta</span>
+          <span class="stat-value">87</span>
+        </div>
+        <div class="glass-card stat-card">
+          <span class="stat-label">Sekolah Terlibat</span>
+          <span class="stat-value">12</span>
+        </div>
+        
+        <!-- Tarikh Akhir -->
+        <div class="glass-card info-card">
+          <span class="info-tag">TARIKH AKHIR PENDAFTARAN</span>
+          <h2 style="font-size: 1.8rem; color: var(--navy); margin: 5px 0;">23 Ogos 2026</h2>
+          <p style="font-size: 0.85rem; color: #64748b;">Pendaftaran & Muat Naik Video</p>
+        </div>
+
+        <!-- Live Registration Feed (Gagasan kau) -->
+        <div class="glass-card feed-card">
+          <h3 style="font-size: 1.1rem; display: flex; align-items: center; gap: 10px;">
+            <span style="color: var(--magenta);">●</span> Pendaftaran Langsung
+          </h3>
+          <ul class="feed-list">
+            <li class="feed-item">
+              <div><strong>SMK Jengka Pusat</strong> <span style="color:#64748b; font-size:0.8rem; margin-left: 10px;">09:42 AM</span><br>Tilawah Al-Quran (Lelaki)</div>
+              <span class="badge-ok">✓ Lengkap</span>
+            </li>
+            <li class="feed-item">
+              <div><strong>SK Maran</strong> <span style="color:#64748b; font-size:0.8rem; margin-left: 10px;">09:37 AM</span><br>Bercerita Kisah Al-Quran</div>
+              <span style="background: rgba(250, 204, 21, 0.2); color: #854d0e;" class="badge-ok">⏳ Semakan Urus Setia</span>
+            </li>
+            <li class="feed-item">
+              <div><strong>SMK Jengka 2</strong> <span style="color:#64748b; font-size:0.8rem; margin-left: 10px;">09:21 AM</span><br>Azan Subuh (Terbuka)</div>
+              <span class="badge-ok">✓ Lengkap</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
